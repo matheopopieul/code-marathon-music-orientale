@@ -9,59 +9,14 @@
     @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js', 'resources/css/laly.css', 'resources/css/matheo.css'])
 </head>
 <body>
-<header>
-    <div class="header-container">
-        <div class="logo-container">
-            <a href="{{ route('accueil') }}">
-                <img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo">
-            </a>
-        </div>
-        <nav class="container">
-            <a href="{{ route('accueil') }}">Accueil</a>
-            <a href="{{ route('articles.index') }}">Articles</a>
+<x-header />
 
-            @auth
-                    
-        @can('create', Article::class)
-            <p>
-                <a href="{{ route('articles.create') }}">Créer un nouvel article</a>
-            </p>
-        @endcan
-    
-
-                <a href="{{ route('home') }}">
-                    {{ Auth::user()->name }}
-                </a>
-                <a href="{{route('articles.create')}}">Céer un article</a>
-                <a href="{{ route('logout') }}"
-                   onclick="document.getElementById('logout').submit(); return false;">
-                    Logout
-                </a>
-                <form id="logout" action="{{ route('logout') }}" method="post">
-                    @csrf
-                </form>
-            @else
-                <a href="{{ route('login') }}">Login</a>
-                <a href="{{ route('register') }}">Register</a>
-            @endauth
-        </nav>
-    </div>
-</header>
 
 <main>
     @yield("contenu")
 </main>
 
-<footer>
-<div class="logo-container">
-        <a href="{{ route('accueil') }}"><img src="{{ Vite::asset('resources/images/logo.png') }}" alt="Logo Music Orientale" class="logo"></a>
-</div>
-<div id="infos">
-<a href="">Mention Légale</a>
-<a href="">Rédacteurs</a>
-<a href="{{route('contact')}}">Contact</a>
-</div>
-</footer>
+<x-footer />
 
 </body>
 </html>

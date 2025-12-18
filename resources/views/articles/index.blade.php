@@ -50,7 +50,7 @@
         @foreach($articles as $a)
             <div class="article">
                 <div id="img">
-                    <img src="{{ $a->image }}" alt="">
+                    <img src="{{ asset($a->image) }}" alt="">
                 </div>
                 <div class="article_desc">
                     <h2>{{ $a->titre }}</h2>
@@ -69,16 +69,6 @@
             </div>
 
            
-                @can('publish', $a)
-                    @if(!$a->en_ligne)
-                        <form action="{{ route('articles.activate', $a) }}" method="POST" style="display:inline">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit">Activer</button>
-                        </form>
-                    @endif
-                
-            @endcan
         @endforeach
     </div>
 @endsection

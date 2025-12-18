@@ -40,9 +40,6 @@ header {
 }
 
 header nav {
-    display: flex;
-    justify-content: end;
-    align-items: center;
     height: 100%;
     padding: 0 1rem;
 }
@@ -61,8 +58,9 @@ header nav a:hover {
 
 .header-container {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    width : 100%;
     padding: 1rem 0; /* compromis entre 1rem et 2rem */
 }
 
@@ -74,9 +72,13 @@ header nav a:hover {
     max-height: 5rem;
 }
 
-.container, main{
+main{
     max-width: 1300px;
     margin: 0 auto;
+}
+
+.container{
+    max-width: 1300px;
 }
 
 /* HERO / ARTICLES BG */

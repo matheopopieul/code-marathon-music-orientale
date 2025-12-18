@@ -1,0 +1,53 @@
+#button_submit, #edit_avis, .trash, .upload{
+
+    color : white;
+    background-color: #daa520;
+    border : 1px solid #daa520;
+    border-radius: 25px;
+    padding : 5px 10px 5px 10px;
+    text-decoration: none;
+    margin : 15px;
+    
+}
+
+.trash i{
+    margin-right : 5px;
+    
+}
+.edit { top :0;
+    right : 5%;}
+
+.upload{
+position: absolute;
+        top : 2.5%;
+    right : 0;
+}
+
+.article_encours a{
+    color : white;
+    background-color: #daa520;
+    border-radius: 25px;
+        padding: 5px 10px 5px 10px;
+    text-decoration: none;
+
+}
+
+.post_like div a {
+        padding: 5px 10px 5px 10px;
+}
+
+.trash{
+    position: absolute;
+        top : 6%;
+    right : 0;
+}
+
+#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover{
+    background-color: #bc8f1d;
+}
+
+.container a{
+    font-family: 'Arumira';
+    font-size: 1.2rem;
+    
+}

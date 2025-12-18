@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
+
 
 class Article extends Model
 {
@@ -24,6 +26,16 @@ class Article extends Model
     ];
 
     protected $guarded = [];
+
+    public function getTexteHtmlAttribute()
+    {
+        return Str::markdown($this->texte);
+    }
+
+    public function getResumeHtmlAttribute()
+    {
+        return Str::markdown($this->resume);
+    }
 
     public function editeur(): BelongsTo {
         return $this->belongsTo(User::class, "user_id");

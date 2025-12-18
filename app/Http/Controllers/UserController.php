@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
+use App\Notifications\NouvelNotification;
+
 
 class UserController extends Controller
 {
@@ -91,11 +93,42 @@ class UserController extends Controller
 
         $followings = $user->suivis;
 
+        $notifications = $user->notifications()->orderByDesc('created_at')->get();
+
+        if ($user->mesArticles->isEmpty()) {
+            $similarUsers = collect();
+            $mainRythme = null;
+        } else {
+            $mainRythmeId = $user->mesArticles
+                ->groupBy('rythme_id')
+                ->sortByDesc(fn ($group) => $group->count())
+                ->keys()
+                ->first();
+
+            $mainRythme = $user->mesArticles
+                ->firstWhere('rythme_id', $mainRythmeId)
+                ?->rythme;
+
+            $similarUsers = User::where('id', '!=', $user->id)
+                ->whereHas('mesArticles', function ($query) use ($mainRythmeId) {
+                    $query->where('rythme_id', $mainRythmeId);
+                })
+                ->withCount(['mesArticles' => function ($query) use ($mainRythmeId) {
+                    $query->where('rythme_id', $mainRythmeId);
+                }])
+                ->orderByDesc('mes_articles_count')
+                ->take(10)
+                ->get();
+        }
+
         return view('home', compact(
             'user',
             'draftArticles',
             'likedArticles',
             'followings',
+            'similarUsers',
+            'mainRythme',
+            'notifications',
         ));
     }
 
