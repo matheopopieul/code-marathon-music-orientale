@@ -2,6 +2,12 @@
 
 @section('contenu')
 
+    <style>
+        .articles-bg {
+            background-image: url('{{ Vite::asset('resources/images/arch.png') }}');
+        }
+    </style>
+
 <section class="container">
     <h1>Bienvenue sur Mudawana, le blog référence de la musique orientale.</h1>
 
