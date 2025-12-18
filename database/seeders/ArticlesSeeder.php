@@ -43,7 +43,7 @@ Peu importe votre origine ou votre style musical préféré, vous trouverez forc
 
         Article::create([
             'titre' => "Entre traditions figées et modernité kitsch : l'impasse du son oriental",
-            'resume' => "Souvent, la musique orientale, malgré ses nombreux aspects et ses particularités, peut...",
+            'resume' => "Souvent, la musique orientale, malgré ses nombreux aspects et ses...",
             'texte' => "Souvent, la musique orientale, malgré ses nombreux aspects et ses particularités, peut rebuter les gens. 
 
 Contrairement aux musiques occidentales qui privilégient une grande diversité instrumentale et des changements rythmiques plutôt fréquents, les sonorités orientales peuvent sembler très similaires d’une chanson à l’autre de par le manque de diversité des instruments (bien que très riches en eux-mêmes). La prédominance de mélodies répétitives donnent à ces musiques un aspect monotone aux yeux des non-connaisseurs, rendant l’écoute plus compliquée.
