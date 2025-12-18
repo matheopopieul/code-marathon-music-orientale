@@ -122,8 +122,10 @@ class ArticleController extends Controller
         $author    = auth()->user();
         $followers = $author->suiveurs;
 
-        foreach ($followers as $follower) {
-            $follower->notify(new NouvelNotification($article));
+        if ($article->en_ligne) {
+            foreach ($followers as $follower) {
+                $follower->notify(new NouvelNotification($article));
+            }
         }
 
         return redirect()
@@ -215,7 +217,6 @@ class ArticleController extends Controller
         $audioPath = $article->media;
 
         if ($request->hasFile('media')) {
-            // Supprimer l'ancien fichier si besoin
             if ($article->media) {
                 Storage::disk('public')->delete($article->media);
             }
@@ -263,11 +264,23 @@ class ArticleController extends Controller
     {
         $this->authorize('publish', $article);
 
+        $ancienEnLigne = (bool) $article->en_ligne;
+
         $article->update([
-            'en_ligne'  => true,
+            'en_ligne' => true,
         ]);
 
-        return back()->with('sucess', 'Article activé');
+        if (!$ancienEnLigne && $article->en_ligne) {
+
+            $author    = $article->editeur ?? $article->user;
+            $followers = $author->suiveurs;
+
+            foreach ($followers as $follower) {
+                $follower->notify(new NouvelNotification($article));
+            }
+        }
+
+        return back()->with('success', 'Article activé');
     }
 
     public function react(Request $request, Article $article)

@@ -16,7 +16,6 @@ h1, h2{
 }
 
 body {
-    /* Margin bottom by footer height */
     background-color: #f4f2e5;
     font-family: 'Montserrat', sans-serif;
 }
@@ -36,7 +35,14 @@ header {
     background-color: #822402;
     color: #f4f2e5;
     font-family: 'Arumira-Medium', sans-serif;
-    height: 4rem; /* conservé de la v1, si tu veux 5rem, change ici */
+    height: 4rem;
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;        
+    padding: 1rem 0;
 }
 
 header nav {
@@ -61,7 +67,7 @@ header nav a:hover {
     justify-content: space-between;
     align-items: center;
     width : 100%;
-    padding: 1rem 0; /* compromis entre 1rem et 2rem */
+    padding: 1rem 0;
 }
 
 .header-container img {
@@ -90,6 +96,8 @@ main{
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
+    overflow: visible;
+    margin-top: 2rem;
 }
 
 .articles-bg a {
@@ -136,9 +144,7 @@ footer a:hover {
     text-decoration: underline;
 }
 
-#infos{
-    margin-left: 50%;
-}
+
 
 /* DIVERS */
 
@@ -208,7 +214,7 @@ div#img{
 .article_desc #auteur{
     position: absolute;
     top : 25%;
-    left:20%;
+
 }
 
 .article_desc #date{
@@ -235,7 +241,7 @@ div#img{
 
 #article_details{
     font-size: 0.7rem;
-    width: 250px; /* ou 200px max si tu préfères la v1 */
+    width: 250px;
 }
 
 /* Typo dans les petits éléments */
@@ -328,8 +334,8 @@ audio {
 
 .page_profil h1::after,
 .page_profil h1::before,
-#article_txt h1::before,
-#article_txt h1::after,
+#articlte_title::before,
+#articlte_title::after,
 .article_desc h2::before,
 .article_desc h2::after,
 .avis h2::after,
@@ -484,6 +490,7 @@ textarea.send-input {
     display: flex;
     justify-content: center;
     align-items: center;
+    text-decoration: none;
     margin: 1.5rem -2rem;
     padding: 1.5rem 1rem;
     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
@@ -492,24 +499,45 @@ textarea.send-input {
 
 .filter-section input {
     padding: 1rem 1rem;
+    text-decoration: none;
     border: #daa520 2px solid;
     border-radius: 35px;
     background-color: #f4f2e5;
 }
 
 .filter-button {
+    color: #daa520;
+    padding: 1rem 1rem;
+    border-radius: 35px;
+    text-decoration: none;
+    background-color: #f4f2e5;
+    border: #daa520 2px solid;
+}
+
+.filter-button:hover {
     color: #f4f2e5;
     padding: 1rem 1rem;
     border-radius: 35px;
+    text-decoration: none;
     background-color: #daa520;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .button-reset {
     text-decoration: none;
+    font-size: 1rem;
     color: #822402;
     padding: 1rem 1rem;
     border-radius: 35px;
     border: #822402 2px solid;
+}
+
+.button-reset:hover {
+    text-decoration: none;
+    font-size: 1rem;
+    background-color: #822402;
+    color: #f4f2e5;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 /* CREATE ARTICLE */

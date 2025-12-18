@@ -3,8 +3,10 @@
 @section('contenu')
 
     <style>
-        .articles-bg {
-            background-image: url('{{ Vite::asset('resources/images/arch.png') }}');
+        @media screen and (min-width: 1024px) {
+            .articles-bg {
+                background-image: url('{{ Vite::asset('resources/images/arch.png') }}');
+            }
         }
     </style>
 

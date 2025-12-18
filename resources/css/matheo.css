@@ -1,0 +1,555 @@
+.error-404 {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  text-decoration: none;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 250px);
+  gap: 0;
+  grid-template-areas:
+  "img1 img2 img3 img4"
+  "img1 img2 img5 img6"
+  "img7 img7 img5 img6"
+  "img7 img7 img8 img9"
+  "img7 img7 img8 img9";
+}
+
+.error-404 > div {
+    padding: 0;
+    overflow: hidden;
+    margin: 0;
+}
+
+#page-404-card {
+    padding: 3rem 5rem;
+    overflow: visible;
+    margin: 0;
+}
+
+.error-404 > div:not(#page-404-card) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#img1 {
+  grid-area: img1;
+}
+
+#img2 {
+  grid-area: img2;
+}
+
+#img3 {
+  grid-area: img3;
+}
+
+#img4 {
+  grid-area: img4;
+}
+
+#img5 {
+  grid-area: img5;
+}
+
+#img6 {
+  grid-area: img6;
+}
+
+#img7 {
+  grid-area: img7;
+}
+
+#img8 {
+  grid-area: img8;
+}
+
+#img9 {
+  grid-area: img9;
+}
+
+#page-404-card {
+  text-decoration: none;
+  z-index: 10;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(244, 242, 229, 0.95);
+  padding: 3rem 5rem;
+  border-radius: 25px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 25px;
+  border: 4px solid #daa520;
+  text-align: center;
+}
+
+#page-404-card a {
+  text-decoration: none;
+}
+
+#page-404-card h1 {
+  text-decoration: none;
+  font-size: 8rem;
+  color: #822402;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#page-404-card p {
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #822402;
+  margin-top: 1rem;
+}
+
+@media screen and (max-width: 1024px) {
+  header {
+    height: 6rem;
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .header-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  header .logo-container img {
+    max-height: 4rem;
+  }
+  
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  header nav a {
+    font-size: 1rem;
+    margin: 0 0.5rem;
+  }
+
+  main, .container {
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .article {
+    flex-direction: column;
+    max-height: none;
+    max-width: 500px;
+  }
+  
+  div#img {
+    width: 100%;
+    height: 250px;
+  }
+  
+  .article_desc {
+    padding: 1rem;
+  }
+  
+  .article_desc #auteur {
+    position: static;
+    display: block;
+    margin-top: 0.5rem;
+  }
+  
+  .article_desc #date {
+    position: static;
+    display: block;
+  }
+  
+  .article_desc a {
+    position: static;
+    display: inline-block;
+    margin-top: 1rem;
+  }
+  
+  /* Article show */
+  .article_main {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .info_article {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 2rem;
+    padding-right: 0;
+  }
+  
+  #article_txt {
+    width: 100%;
+  }
+  
+  audio {
+    width: 100%;
+  }
+  
+  .edit, .trash, .upload {
+    position: static;
+    display: inline-block;
+    margin: 0.5rem;
+  }
+  
+  .recent {
+    flex-direction: column;
+  }
+  
+  article {
+    margin: 25px 0;
+  }
+  
+  .articles-bg {
+    padding: 1.5rem;
+  }
+  
+  .filter-section {
+    margin: 1.5rem 0;
+    border-radius: 25px;
+  }
+  
+  .filter-section .flex {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .filter-section input {
+    width: calc(50% - 0.25rem);
+    padding: 0.8rem;
+  }
+  
+  .filter-button, .button-reset {
+    width: calc(50% - 0.25rem);
+    padding: 0.8rem;
+  }
+  
+  .login-placement {
+    padding: 1rem;
+  }
+  
+  .login-form {
+    width: 100%;
+    max-width: 500px;
+  }
+  
+  .send-form {
+    padding: 0.8rem 3rem;
+  }
+  
+  .page_profil button {
+    position: static;
+    display: block;
+    margin: 1rem auto;
+  }
+  
+  .page_profil ul {
+    position: static;
+    margin: 1rem 0;
+  }
+  
+  .article_perso {
+    flex-direction: column;
+  }
+  
+  footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  #infos {
+    margin-left: 0;
+  }
+  
+  .error-404 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(6, 200px);
+    grid-template-areas:
+    "img1 img2"
+    "img1 img3"
+    "img4 img5"
+    "img6 img7"
+    "img8 img8"
+    "img9 img9";
+  }
+  
+  #page-404-card {
+    padding: 2rem 3rem;
+  }
+  
+  #page-404-card h1 {
+    font-size: 5rem;
+  }
+  
+  #page-404-card p {
+    font-size: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  header {
+    height: auto;
+    padding: 0.5rem;
+  }
+  
+  header .logo-container img {
+    max-height: 3rem;
+  }
+  
+  header nav {
+    flex-direction: column;
+    padding: 0.5rem;
+  }
+  
+  header nav a {
+    font-size: 0.9rem;
+    margin: 0.3rem 0;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+  }
+  
+  .article {
+    margin: 15px 0;
+    max-width: 100%;
+  }
+  
+  div #img {
+    height: 200px;
+  }
+  
+  .article_desc h2 {
+    font-size: 1.2rem;
+  }
+  
+  .article_desc p {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  
+  #article_details {
+    width: 100%;
+    font-size: 0.65rem;
+  }
+  
+  .info_article img {
+    max-width: 150px;
+  }
+  
+  .info_article h3 {
+    font-size: 1rem;
+  }
+  
+  #article_txt h1 {
+    font-size: 1.5rem;
+  }
+  
+  #article_txt p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  
+  .avis_item p strong {
+    font-size: 0.95rem;
+  }
+  
+  .comment {
+    font-size: 0.85rem;
+  }
+  
+  .like, #button_submit, #edit_avis, .trash, .upload {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    margin: 0.5rem 0.3rem;
+  }
+  
+  .send-form {
+    padding: 0.7rem 2rem;
+    font-size: 0.9rem;
+  }
+  
+  .filter-section {
+    padding: 1rem 0.5rem;
+    margin: 1rem 0;
+  }
+  
+  .filter-section input {
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 0.85rem;
+  }
+  
+  .filter-button, .button-reset {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  .login-form {
+    padding: 1.5rem;
+  }
+  
+  .send-input {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .articles-bg {
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .read-article {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+  
+  .pfp {
+    max-width: 150px;
+  }
+  
+  .followed div a {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .info_perso {
+    flex-direction: column;
+  }
+  
+  .info_perso p {
+    flex-basis: 100%;
+  }
+  
+  footer {
+    padding: 1.5rem;
+    font-size: 0.85rem;
+  }
+  
+  footer a {
+    margin: 0.3rem 0;
+    display: block;
+  }
+  
+  .error-404 {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, 150px);
+    grid-template-areas:
+    "img1"
+    "img2"
+    "img3"
+    "img4"
+    "img5"
+    "img6"
+    "img7"
+    "img8"
+    "img9";
+  }
+  
+  #page-404-card {
+    padding: 1.5rem 2rem;
+    width: 90%;
+    max-width: 350px;
+  }
+  
+  #page-404-card h1 {
+    font-size: 4rem;
+  }
+  
+  #page-404-card p {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  header .logo-container img {
+    max-height: 2.5rem;
+  }
+  
+  header nav a {
+    font-size: 0.8rem;
+  }
+
+  .article_desc h2 {
+    font-size: 1rem;
+  }
+  
+  .article_desc p {
+    font-size: 0.8rem;
+  }
+
+  .like, #button_submit {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.6rem;
+  }
+  
+  .send-form {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.85rem;
+  }
+
+  .login-form {
+    padding: 1rem;
+  }
+  
+  .send-input {
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  #page-404-card {
+    padding: 1rem 1.5rem;
+  }
+  
+  #page-404-card h1 {
+    font-size: 3rem;
+  }
+  
+  #page-404-card p {
+    font-size: 0.9rem;
+  }
+  
+  .error-404 {
+    grid-template-rows: repeat(9, 120px);
+  }
+}
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  
+  .error-404 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 150px);
+    grid-template-areas:
+    "img1 img2 img3"
+    "img4 img5 img6"
+    "img7 img8 img9";
+  }
+  
+  #page-404-card {
+    padding: 1rem 2rem;
+  }
+  
+  #page-404-card h1 {
+    font-size: 2.5rem;
+  }
+  
+  #page-404-card p {
+    font-size: 0.9rem;
+  }
+}

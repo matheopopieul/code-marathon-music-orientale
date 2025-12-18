@@ -56,7 +56,7 @@
         </div>
 
         <div id="article_txt">
-            <h1>{{ $article->titre }}</h1>
+            <h1 id='articlte_title'>{{ $article->titre }}</h1>
 
             {{-- Bouton edit pour l’auteur --}}
             @auth

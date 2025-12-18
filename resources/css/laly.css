@@ -1,4 +1,4 @@
-#button_submit, #edit_avis, .trash, .upload{
+#button_submit, #edit_avis, .trash, .upload, #back , #submit, #delete{
 
     color : white;
     background-color: #daa520;
@@ -7,29 +7,76 @@
     padding : 5px 10px 5px 10px;
     text-decoration: none;
     margin : 15px;
+
     
 }
+
+#back{
+    position :absolute;
+    top : 200px;
+    font-size: 1.5rem;
+
+    
+}
+
+
+#delete{
+    position :absolute;
+    top : 250px;
+    left : 12.5%;
+
+    
+}
+
+
+.article_desc #auteur{
+    top: 0%;
+
+    right: 5%;
+    
+}
+small{
+    font-size: 0.7rem;
+    font-weight: 300;
+}
+
+header{
+    height :7rem;
+}
+
+header .logo-container img {
+    max-height: 7rem;
+}
+
+
 
 .trash i{
     margin-right : 5px;
     
 }
 .edit { top :0;
-    right : 5%;}
+    right : 15px;}
 
 .upload{
 position: absolute;
-        top : 2.5%;
+        top : 65px;
     right : 0;
 }
 
-.article_encours a{
+.article_encours a, .notifications_suivis ul li a{
     color : white;
     background-color: #daa520;
     border-radius: 25px;
+    
         padding: 5px 10px 5px 10px;
     text-decoration: none;
 
+}
+
+
+
+.article_encours div{
+        margin: 15px;
 }
 
 .post_like div a {
@@ -38,11 +85,11 @@ position: absolute;
 
 .trash{
     position: absolute;
-        top : 6%;
+        top : 25px;
     right : 0;
 }
 
-#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover{
+#button_submit:hover , #edit_avis:hover, .upload:hover, .trash:hover, .article_encours a:hover, .notifications_suivis ul li a:hover{
     background-color: #bc8f1d;
 }
 
@@ -50,4 +97,69 @@ position: absolute;
     font-family: 'Arumira';
     font-size: 1.2rem;
     
+}
+
+.info_perso{
+    display : flex;
+}
+
+.info_perso p{
+    flex-basis: 50%;
+}
+
+
+#article_txt p{
+    line-height: 23px;
+}
+
+.notifications_suivis{
+        margin-top: -75px
+}
+
+.notifications_suivis i{
+    margin-right : 5px;
+    align-self:center;
+}
+
+.post_like h2::before, .post_like h2::after,  .article_encours h2::before, .article_encours h2::after, #title::after, #title::before{
+    content :' ~~~  ';
+    letter-spacing: -2.5px;
+    color :#daa520 ;
+}
+
+footer{
+    justify-content: space-around;
+}
+
+#info{
+    margin : 0;
+}
+
+.notifications_suivis ul{
+    display: flex;
+    flex-direction: column;
+}
+
+.notifications_suivis ul li{
+    list-style-type: none;
+    margin : 5px;
+}
+
+.form_edit{
+    text-align: center;
+}
+
+.form_edit .send-input{
+    width : 50%;    
+}
+
+.article{
+    padding: 25px;
+}
+
+@media screen and (max-width: 1024px) {
+.article_main{
+    display : block;
+    margin : 0 auto;
+}
 }

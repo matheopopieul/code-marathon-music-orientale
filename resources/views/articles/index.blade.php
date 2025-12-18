@@ -38,7 +38,7 @@
                 >
 
 
-                <button class="filter-button"type="submit">Filtrer</button>
+                <button class="filter-button" type="submit">Filtrer</button>
 
                     {{-- Bouton pour réinitialiser les filtres --}}
                 <a class="button-reset" href="{{ route('articles.index') }}">Réinitialiser</a>

@@ -15,16 +15,16 @@
         <a href="{{ route('home') }}">
             {{ Auth::user()->name }}
         </a>
-        <a href="{{route('articles.create')}}">Céer un article</a>
+        <a href="{{route('articles.create')}}">Créer un article</a>
         <a href="{{ route('logout') }}"
            onclick="document.getElementById('logout').submit(); return false;">
-            Logout
+            Déconnexion
         </a>
         <form id="logout" action="{{ route('logout') }}" method="post">
             @csrf
         </form>
     @else
-        <a href="{{ route('login') }}">Login</a>
-        <a href="{{ route('register') }}">Register</a>
+        <a href="{{ route('login') }}">Se connecter</a>
+        <a href="{{ route('register') }}">S'inscrire</a>
     @endauth
 </nav>
