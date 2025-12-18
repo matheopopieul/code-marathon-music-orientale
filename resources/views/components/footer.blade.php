@@ -4,7 +4,7 @@
     </div>
     <div id="infos">
         <a href="">Mention Légale</a>
-        <a href="">Rédacteurs</a>
+        <a href="{{ route('contributors') }}">Rédacteurs</a>
         <a href="{{route('contact')}}">Contact</a>
     </div>
 </footer>

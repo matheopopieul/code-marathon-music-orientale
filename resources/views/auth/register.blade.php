@@ -1,5 +1,7 @@
 @extends("layout.app")
 
+@section('title', 'Inscription')
+
 @section('contenu')
     <div class="container login-placement">
         <div class="login-form">

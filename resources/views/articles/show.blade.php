@@ -1,5 +1,7 @@
 @extends("layout.app")
 
+@section('title', $article->titre)
+
 @section('contenu')
 
     <div class="article_main">

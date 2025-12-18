@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Ajouter un avis')
+
 @section('contenu')
     <h1>Ajouter un avis pour : {{ $article->titre }}</h1>
 

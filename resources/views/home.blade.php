@@ -1,5 +1,7 @@
 @extends("layout.app")
 
+@section('title', 'Ma page personnelle')
+
 @section('contenu')
     <div class="page_perso">
 

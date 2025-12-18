@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Modifier l’article')
+
 @section('contenu')
     <h1>Modifier l’article : {{ $article->titre }}</h1>
 

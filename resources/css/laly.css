@@ -157,9 +157,32 @@ footer{
     padding: 25px;
 }
 
+.article img, 
+.info_article img {
+
+    width: 100%; 
+    max-width: 200px; 
+    
+
+    aspect-ratio: 1 / 1;
+    
+
+    object-fit: cover; 
+    
+
+    border-radius: 25px;
+    display: block; 
+}
+
+.article_desc p {
+    margin-bottom: -20px;
+}
+
 @media screen and (max-width: 1024px) {
 .article_main{
     display : block;
     margin : 0 auto;
 }
 }
+
+

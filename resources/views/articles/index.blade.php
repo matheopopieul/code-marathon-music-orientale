@@ -1,6 +1,8 @@
 @use(\App\Models\Article)
 @extends("layout.app")
 
+@section('title', 'Articles')
+
 @section('contenu')
 
 

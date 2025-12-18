@@ -11,49 +11,54 @@ class ArticlesSeeder extends Seeder {
     /**
      * Run the database seeds.
      */
-    public function run(): void {
+    public function run(): void
+    {
         $faker = Factory::create('fr_FR');
 
-        $titre = "Au clair de la lune";
+        for ($i = 1; $i <= 50; $i++) {
 
-        $texte = "Ah, Au clair de la lune, cette ballade intemporelle où l’on découvre que la première urgence, au XVIIIᵉ siècle, n’était ni la faim, ni la guerre, ni même la météo… mais un manque de bougie. Le héros, manifestement équipé d’une mémoire de poisson rouge, se retrouve plongé dans l’obscurité totale et décide d’aller sonner chez son voisin Pierrot, spécialiste incontesté de la gestion d’inventaire… enfin, c’est ce qu’il espère. Pierrot, bien sûr, dort. Car personne ne dort jamais dans une chanson, sauf quand on a besoin d’une bougie.<br />
-
-Après quoi, la quête du luminaire devient soudain une tragicomédie du quotidien : on gratte, on cherche, on soupire… et on réalise que toute l'intrigue repose sur un objet disparu qui aurait pu être remplacé par absolument n’importe quoi. Une torche ? Une lanterne ? Une luciole motivée ? Non. Il faut une bougie. Et tant pis si l’on réveille tout le voisinage au passage.<br />
-
-Cette chanson, finalement, est une sorte de tutoriel poétique sur le thème : “Comment créer du drame avec un accessoire à deux sous.” Et ça fonctionne encore aujourd’hui, car rien n’est plus universel que de chercher quelque chose dans le noir, de ne pas le trouver, et d’accuser un ami innocent au passage.<br />
-
-Bref : une aventure nocturne minimaliste, un suspense à hauteur d’enfant, et une morale simple — mieux vaut vérifier sa réserve de bougies avant l’heure du coucher.<br />";
-
-        $resume = "Un homme cherche désespérément une bougie dans la nuit et finit par réveiller tout son entourage pour résoudre un minuscule problème d’éclairage.";
-
-        Article::create([
-            'titre' => $titre,
-            'resume' => $resume,
-            'texte' => $texte,
-            'image' => '/images/au-clair-de-la-lune.jpg',
-            'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
-            "en_ligne" => 1,
-            "nb_vues" => 50,
-            "user_id" => 1,
-            "rythme_id" => 1,
-            "accessibilite_id" => 3,
-            "conclusion_id" => 1,
-          
-        ]);
-
-        for($i = 1; $i <= 50; $i++)
-            Article::create([
-                'titre' => $faker->text(20),
-                'resume' => $faker->realTextBetween(30, 100,  2),
-                'texte' => $faker->realTextBetween(160, 500,  2),
-                'image' => "images/article$i.png",
-                'media' => 'https://comptines.tv/musiques/au_clair_de_la_lune.mp3',
-                "user_id" =>  $faker->numberBetween(1, 50),
-                "rythme_id" => $faker->numberBetween(1, 5),
-                "accessibilite_id" => $faker->numberBetween(1, 5),
-                "conclusion_id" => $faker->numberBetween(1, 5),
-                "en_ligne" => $faker->numberBetween(0,1),
-                "nb_vues" => $faker->numberBetween(0, 20),
+            $titreOriental = $faker->randomElement([
+                'Nuit de raï à Oran',
+                'Maqâm sur le toit de Tunis',
+                'Chaâbi dans les ruelles de la Casbah',
+                'Baladi sous les lanternes du Caire',
+                'Tarab au bord de la Méditerranée',
+                'Oud et qanun au café',
+                'Danse orientale et darbuka',
+                'Session improvisée de maqâm',
+                'Raï moderne et héritage ancien',
+                'Festival de musique arabe à la plage',
             ]);
+
+            $resumeOriental = $faker->randomElement([
+                "Une performance de musique orientale mêlant oud, violon et percussions dans une ambiance intimiste.",
+                "Un concert où le raï rencontre le chaâbi et le tarab, entre nostalgie et énergie de fête.",
+                "Une soirée consacrée aux maqâm-s classiques, entre improvisations et chants populaires.",
+                "Un groupe réinvente les rythmes orientaux avec des arrangements modernes.",
+                "Un voyage musical des cafés d’Alger aux terrasses de Beyrouth en passant par Le Caire.",
+            ]);
+
+            $texteOriental = $faker->randomElement([
+                "Dans une petite salle éclairée par des lanternes, la soirée s’ouvre sur un taqsim de oud, nu et fragile. La darbuka entre ensuite, posant un rythme baladi qui fait doucement bouger les épaules du public. Le chanteur invoque des mélodies inspirées de la musique arabe classique, mais laisse aussi la place à quelques influences de raï et de chaâbi. Chaque morceau devient un dialogue entre la tradition et la modernité, comme si les vieux cafés musicaux renaissaient le temps d’un concert.<br />",
+                "Le groupe installe progressivement une atmosphère de tarab : longues introductions instrumentales, modulations surprenantes, ornementations vocales qui suspendent le temps. Le violon pleure puis sourit, le qanun déroule des cascades de notes, et la contrebasse maintient l’ensemble dans une pulsation douce. Le public, partagé entre contemplation et envie de chanter, accompagne parfois les refrains en chœur, comme dans les grandes nuits du Caire ou de Damas.<br />",
+                "Sur scène, les musiciens enchaînent des pièces inspirées du maqâm hijaz, nahawand et bayati. Chaque mode apporte une couleur particulière : tantôt mélancolique, tantôt lumineuse, toujours profondément expressive. Les percussions alternent entre rythmes lents et grooves plus dansants, rappelant tour à tour les mariages du Maghreb et les soirées de dabké au Levant. La musique orientale se dévoile ici comme un langage commun entre plusieurs cultures.<br />",
+            ]);
+
+            $imageIndex = ($i % 9) ?: 9;
+
+            Article::create([
+                'titre' => $titreOriental,
+                'resume' => $resumeOriental,
+                'texte' => $texteOriental,
+                'image' => "/images/img{$imageIndex}.jpg",
+                'media' => "https://malik-dev.com/music/music-reggada-maroc.mp3",
+                'user_id' => $faker->numberBetween(1, 50),
+                'rythme_id' => $faker->numberBetween(1, 5),
+                'accessibilite_id' => $faker->numberBetween(1, 5),
+                'conclusion_id' => $faker->numberBetween(1, 5),
+                'en_ligne' => $faker->numberBetween(0, 1),
+                'nb_vues' => $faker->numberBetween(0, 20),
+            ]);
+        }
     }
-}
+    }

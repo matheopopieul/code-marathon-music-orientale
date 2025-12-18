@@ -1,5 +1,7 @@
 @extends('layout.app')
 
+@section('title', 'Contactez-nous')
+
 @section("contenu")
 
 <div class="container login-placement">
